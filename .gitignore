@@ -1,0 +1,10 @@
+# data is not redistributed; see README for the download link
+impulse_galleria.csv
+Mall_Customers.csv
+
+# knitting and R session files
+*.html
+.Rhistory
+.RData
+.Rproj.user
+.DS_Store

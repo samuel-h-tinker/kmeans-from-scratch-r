@@ -7,6 +7,7 @@ output: github_document
 
 ```{r setup, include = FALSE}
 library(ggplot2)
+knitr::opts_chunk$set(fig.path = "figures/")  # save plots in a figures folder
 ```
 
 I wrote the k-means algorithm in base R and used it to split 200 store customers
@@ -66,7 +67,7 @@ points.
 
 ### Age vs. annual income
 
-```{r}
+```{r age-vs-income}
 ggplot(impulse_galleria, aes(x = age, y = annual_income)) +
   geom_point() +
   labs(title = "Age vs. Annual Income",
@@ -81,7 +82,7 @@ not seem related.
 
 ### Age vs. spending score
 
-```{r}
+```{r age-vs-spending}
 ggplot(impulse_galleria, aes(x = age, y = spending_score)) +
   geom_point() +
   labs(title = "Age vs. Spending Score",
@@ -109,7 +110,7 @@ younger customers also appear at every lower spending level.
 
 ### Annual income vs. spending score
 
-```{r}
+```{r income-vs-spending}
 ggplot(impulse_galleria, aes(x = annual_income, y = spending_score)) +
   geom_point() +
   labs(title = "Annual Income vs. Spending Score",
@@ -593,7 +594,7 @@ small (6,740, 3,736 and 2,890). The 6 to 7 and 7 to 8 drops are nearly the same
 size, so a 7th cluster adds about as little as an 8th. The last large drop leads
 to k = 6.
 
-```{r}
+```{r elbow}
 elbow = data.frame(k = 1:10, wss = wss_values)
 ggplot(elbow, aes(x = k, y = wss)) +
   geom_point() +
@@ -670,7 +671,7 @@ age does.
 
 ### Age
 
-```{r}
+```{r age-by-segment}
 ggplot(impulse_galleria, aes(x = cluster, y = age, color = cluster)) +
   geom_boxplot(show.legend = FALSE) +
   labs(title = "Age by Cluster",
@@ -689,7 +690,7 @@ not the low spenders.
 
 ### Gender
 
-```{r}
+```{r gender-by-segment}
 ggplot(impulse_galleria, aes(x = cluster, fill = gender)) +
   # position = "fill" makes every bar the same height, so clusters of different
   # sizes can be compared by share instead of count
@@ -758,7 +759,7 @@ true_group = factor(rep(1:3, times = c(67, 67, 66)))
 
 ### Clear groups
 
-```{r}
+```{r simulated-clear}
 clear_df = data.frame(x1 = clear[, 1], x2 = clear[, 2], group = true_group)
 ggplot(clear_df, aes(x = x1, y = x2, color = group)) +
   geom_point() +
@@ -773,7 +774,7 @@ algorithm works, it should find these three groups.
 
 ### Weak groups
 
-```{r}
+```{r simulated-weak}
 weak_df = data.frame(x1 = weak[, 1], x2 = weak[, 2], group = true_group)
 ggplot(weak_df, aes(x = x1, y = x2, color = group)) +
   geom_point() +
@@ -789,7 +790,7 @@ groups.
 
 ### No groups
 
-```{r}
+```{r simulated-none}
 # there are no true groups here, so these labels are random, for comparison only
 none_df = data.frame(x1 = none[, 1], x2 = none[, 2], group = true_group)
 ggplot(none_df, aes(x = x1, y = x2, color = group)) +
@@ -827,7 +828,7 @@ none_wss = wss_curve(none)
 The three data sets have different total spreads, so I divide each curve by its
 k = 1 value to put them on the same scale.
 
-```{r}
+```{r simulated-elbows}
 elbow_df = data.frame(k = rep(1:10, times = 3),
                       share = c(clear_wss / clear_wss[1],
                                 weak_wss / weak_wss[1],
