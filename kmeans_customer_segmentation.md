@@ -91,7 +91,7 @@ ggplot(impulse_galleria, aes(x = age, y = annual_income)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+![](unnamed-chunk-2-1.png)<!-- -->
 
 **Interpretation:** The points form one large cloud with no clear trend
 or separate groups. Incomes vary widely at nearly every age, so age and
@@ -108,7 +108,7 @@ ggplot(impulse_galleria, aes(x = age, y = spending_score)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
+![](unnamed-chunk-3-1.png)<!-- -->
 
 **Interpretation:** Spending scores above 60 appear only among younger
 customers, roughly 40 and under, while customers over 40 are spread from
@@ -145,7 +145,7 @@ ggplot(impulse_galleria, aes(x = annual_income, y = spending_score)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
+![](unnamed-chunk-5-1.png)<!-- -->
 
 **Interpretation:** This plot has the clearest groups of the three.
 There is a dense middle cloud of customers with incomes of about
@@ -831,7 +831,7 @@ ggplot(elbow, aes(x = k, y = wss)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
+![](unnamed-chunk-26-1.png)<!-- -->
 
 **Interpretation:** WSS falls steeply at first and flattens after k = 6,
 marked by the dashed line. I choose k = 6, so the client should plan for
@@ -915,7 +915,7 @@ ggplot(impulse_galleria,
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/segments-plot-1.png)<!-- -->
+![](segments-plot-1.png)<!-- -->
 
 **Interpretation:** Four clusters sit in the corners. For example, the
 Scrooges and Peak spenders both earn about \$70k or more, but every
@@ -934,7 +934,7 @@ ggplot(impulse_galleria, aes(x = cluster, y = age, color = cluster)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-29-1.png)<!-- -->
+![](unnamed-chunk-29-1.png)<!-- -->
 
 **Interpretation:** The middlers are two groups because of age: the
 Young middlers are 18 to 40, while the Older middlers are 43 to 70, with
@@ -960,7 +960,7 @@ ggplot(impulse_galleria, aes(x = cluster, fill = gender)) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))  # avoid label overlap
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-30-1.png)<!-- -->
+![](unnamed-chunk-30-1.png)<!-- -->
 
 **Interpretation:** Most clusters are close to the store overall, which
 is 56% female. The Scrooges have the largest share of men (57%, or 20 of
@@ -1028,7 +1028,7 @@ ggplot(clear_df, aes(x = x1, y = x2, color = group)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-32-1.png)<!-- -->
+![](unnamed-chunk-32-1.png)<!-- -->
 
 **Interpretation:** The points form three tight groups with empty space
 between them, so even without an algorithm this data could be grouped by
@@ -1045,7 +1045,7 @@ ggplot(weak_df, aes(x = x1, y = x2, color = group)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-33-1.png)<!-- -->
+![](unnamed-chunk-33-1.png)<!-- -->
 
 **Interpretation:** The three centers are about 5 apart, but the
 variance is large enough that the groups overlap where they meet. Each
@@ -1064,7 +1064,7 @@ ggplot(none_df, aes(x = x1, y = x2, color = group)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-34-1.png)<!-- -->
+![](unnamed-chunk-34-1.png)<!-- -->
 
 **Interpretation:** All 200 points come from one distribution, so there
 are no true groups. The colors are random labels, added for comparison
@@ -1110,7 +1110,7 @@ ggplot(elbow_df, aes(x = k, y = share, color = data)) +
   theme_bw()
 ```
 
-![](kmeans_customer_segmentation_files/figure-gfm/unnamed-chunk-36-1.png)<!-- -->
+![](unnamed-chunk-36-1.png)<!-- -->
 
 **Interpretation:** For the clear data, WSS falls to 5% at k = 3 and
 then goes flat, so k = 3 is the best choice. For the weak data, k = 3 is

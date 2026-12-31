@@ -2,7 +2,7 @@
 
 I wrote the k-means clustering algorithm in base R and used it to split 200 store customers into groups by age, income and spending. I then checked it against R's built-in `kmeans()` and tested it on simulated data.
 
-![Customer segments by annual income and spending score](kmeans_customer_segmentation_files/figure-gfm/segments-plot-1.png)
+![Customer segments by annual income and spending score](segments-plot-1.png)
 
 **[Read the full analysis](kmeans_customer_segmentation.md)**
 
